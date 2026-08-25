@@ -1,0 +1,63 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+  body {
+    font-family: 'Inter', system-ui, sans-serif;
+    @apply bg-gray-50 text-gray-900 antialiased;
+  }
+  h1, h2, h3, h4, h5, h6 {
+    font-family: 'Merriweather', Georgia, serif;
+  }
+}
+
+@layer components {
+  .prose-custom {
+    @apply text-gray-700 leading-relaxed;
+  }
+  .prose-custom h1 {
+    @apply text-3xl font-bold text-gray-900 font-serif mt-8 mb-4;
+  }
+  .prose-custom h2 {
+    @apply text-2xl font-bold text-gray-900 font-serif mt-8 mb-4;
+  }
+  .prose-custom h3 {
+    @apply text-xl font-bold text-gray-900 font-serif mt-6 mb-3;
+  }
+  .prose-custom p {
+    @apply mt-4 mb-4;
+  }
+  .prose-custom a {
+    @apply text-accent hover:underline;
+  }
+  .prose-custom ul {
+    @apply list-disc pl-6 mt-4 mb-4 space-y-2;
+  }
+  .prose-custom ol {
+    @apply list-decimal pl-6 mt-4 mb-4 space-y-2;
+  }
+  .prose-custom strong {
+    @apply font-semibold text-gray-900;
+  }
+  .line-clamp-2 {
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+  }
+  .line-clamp-3 {
+    display: -webkit-box;
+    -webkit-line-clamp: 3;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+  }
+}
+
+/* AdSense placeholder styling */
+.ad-placeholder {
+  @apply bg-gray-100 border-2 border-dashed border-gray-300 rounded-lg flex items-center justify-center text-gray-400 text-sm min-h-[90px];
+}

@@ -1,0 +1,61 @@
+name: Build e Deploy Diário
+
+on:
+  schedule:
+    # Roda todos os dias às 6h da manhã (UTC)
+    - cron: '0 6 * * *'
+  workflow_dispatch: # Permite rodar manualmente
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout do código
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+          cache: 'npm'
+
+      - name: Instalar dependências
+        run: npm ci
+
+      - name: Buscar notícias atualizadas
+        run: npm run fetch-news
+        env:
+          NEWS_API_KEY: ${{ secrets.NEWS_API_KEY }}
+
+      - name: Build do projeto
+        run: npm run build
+        env:
+          NEWS_API_KEY: ${{ secrets.NEWS_API_KEY }}
+
+      # === DESCOMENTE A OPÇÃO QUE VOCÊ VAI USAR ===
+
+      # OPÇÃO 1: Deploy no GitHub Pages
+      # - name: Deploy para GitHub Pages
+      #   uses: peaceiris/actions-gh-pages@v3
+      #   with:
+      #     github_token: ${{ secrets.GITHUB_TOKEN }}
+      #     publish_dir: ./dist
+
+      # OPÇÃO 2: Deploy no Netlify (requer NETLIFY_AUTH_TOKEN e NETLIFY_SITE_ID)
+      # - name: Deploy para Netlify
+      #   uses: nwtgck/actions-netlify@v3.0
+      #   with:
+      #     publish-dir: './dist'
+      #     production-deploy: true
+      #   env:
+      #     NETLIFY_AUTH_TOKEN: ${{ secrets.NETLIFY_AUTH_TOKEN }}
+      #     NETLIFY_SITE_ID: ${{ secrets.NETLIFY_SITE_ID }}
+
+      # OPÇÃO 3: Deploy no Vercel
+      # - name: Deploy para Vercel
+      #   uses: vercel/action-deploy@v1
+      #   with:
+      #     vercel-token: ${{ secrets.VERCEL_TOKEN }}
+      #     vercel-org-id: ${{ secrets.VERCEL_ORG_ID }}
+      #     vercel-project-id: ${{ secrets.VERCEL_PROJECT_ID }}
